@@ -6,6 +6,27 @@
    <meta name="viewport" content="width=device-width, initial-scale=1.0">
    <meta name="csrf-token" content="{{ csrf_token() }}">
    <title>@yield('title', 'StitchSpot – Fashion & Tailoring')</title>
+
+   {{-- Link previews (LinkedIn, WhatsApp, Facebook, X). Pages can override any of these sections. --}}
+   @php
+      $metaTitle = trim($__env->yieldContent('title', 'StitchSpot – Fashion & Tailoring'));
+      $metaDescription = trim($__env->yieldContent('meta_description', 'StitchSpot is the place to shop new arrivals and book premium custom tailoring from skilled tailors.'));
+      $metaImage = trim($__env->yieldContent('meta_image', 'https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=1200&h=630&q=80&auto=format&fit=crop'));
+   @endphp
+   <meta name="description" content="{{ $metaDescription }}">
+   <link rel="canonical" href="{{ url()->current() }}">
+   <meta property="og:type" content="website">
+   <meta property="og:site_name" content="StitchSpot">
+   <meta property="og:url" content="{{ url()->current() }}">
+   <meta property="og:title" content="{{ $metaTitle }}">
+   <meta property="og:description" content="{{ $metaDescription }}">
+   <meta property="og:image" content="{{ $metaImage }}">
+   <meta property="og:image:width" content="1200">
+   <meta property="og:image:height" content="630">
+   <meta name="twitter:card" content="summary_large_image">
+   <meta name="twitter:title" content="{{ $metaTitle }}">
+   <meta name="twitter:description" content="{{ $metaDescription }}">
+   <meta name="twitter:image" content="{{ $metaImage }}">
    <link rel="icon" type="image/svg+xml" href="{{ asset('favicon.svg') }}">
    <link rel="shortcut icon" type="image/svg+xml" href="{{ asset('favicon.svg') }}">
 
